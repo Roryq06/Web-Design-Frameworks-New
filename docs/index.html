@@ -1,50 +1,200 @@
-
 <!doctype html>
 <html lang="en-IE">
+
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Home | My App</title>
+  <title>Home | UCD Sport &amp; Fitness</title>
+
+  <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <!-- Set theme before the page loads -->
+  <script>
+    try {
+      var saved = localStorage.getItem("theme");
+      document.documentElement.dataset.theme = saved === "dark" ? "dark" : "light";
+    } catch (e) {
+      document.documentElement.dataset.theme = "light";
+    }
+  </script>
+
   <link rel="stylesheet" href="assets/app.css">
 </head>
 
 <body class="flex min-h-screen flex-col bg-background font-sans text-text">
 
   <!-- Header -->
-  <header class="border-b border-border">
-    <div class="mx-auto flex max-w-5xl flex-col gap-4 px-4 py-5 sm:flex-row sm:items-center sm:justify-between">
-      <p class="text-h2">My App</p>
+  <header class="bg-brand pb-6 text-on-dark md:pb-0">
+    <div class="page-container flex min-h-20 items-center justify-between gap-3">
 
-      <nav aria-label="Main navigation" class="flex flex-wrap gap-4">
-        <a href="index.html" aria-current="page" class="underline focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">Home</a>
-        <a href="how-it-works.html" class="underline focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">How It Works</a>
-        <a href="process.html" class="underline focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">Process</a>
+      <!-- Logo -->
+      <a href="index.html" class="flex items-center gap-2">
+        <img src="assets/images/ucd-logo.png" alt="" class="h-12 w-auto">
+        <span class="font-semibold">
+          UCD<br>
+          Sport &amp; Fitness
+        </span>
+      </a>
+
+      <!-- Desktop navigation -->
+      <nav aria-label="Main navigation" class="hidden gap-2 md:flex">
+        <a href="index.html" aria-current="page" class="desktop-nav-link">Home</a>
+        <a href="bookings.html" class="desktop-nav-link">Bookings</a>
+        <a href="how-it-works.html" class="desktop-nav-link">Help</a>
+        <a href="profile.html" class="desktop-nav-link">Profile</a>
       </nav>
+
+      <!-- Dark mode toggle -->
+      <button type="button" data-theme-toggle aria-pressed="false" class="btn shrink-0 border-on-dark text-on-dark">
+        Dark mode
+      </button>
+
     </div>
   </header>
 
-  <!-- First Screen -->
-  <main class="mx-auto flex w-full max-w-5xl flex-1 items-center px-4 py-12 sm:py-20">
-    <section aria-labelledby="home-heading" class="w-full max-w-2xl">
+  <!-- Main content -->
+  <main class="home-content flex-1">
+    <div class="page-container flex flex-col gap-6 pb-28 pt-6 md:gap-8 md:py-10">
 
-      <h1 id="home-heading" class="text-title">Find and book fitness sessions with ease.</h1>
+      <!-- Greeting -->
+      <section>
+        <h1 class="text-heading md:text-title">
+          Hi, Margaret 👋
+        </h1>
+        <p class="mt-1 text-muted">
+          What would you like to do today?
+        </p>
+      </section>
 
-      <p class="mt-6 text-body">My App helps people of all ages discover fitness classes and book sessions that suit their schedule.</p>
+      <div class="flex flex-col gap-4 md:gap-8">
 
-      <a href="how-it-works.html" class="mt-8 inline-block rounded-lg border-2 border-accent bg-accent px-6 py-3 text-body text-background focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-text">
-        How Booking Works
-      </a>
+        <!-- Membership card -->
+        <section class="membership-card md:order-last">
 
-    </section>
+          <div>
+            <h2 class="font-semibold">Membership Card</h2>
+            <p class="mt-4 text-title">Margaret</p>
+            <p class="mt-1">Member ID: 0012345</p>
+          </div>
+
+          <!-- Barcode -->
+          <div class="flex items-center justify-between gap-3 rounded-lg bg-scan-panel p-3 text-on-light">
+            <p class="text-sm font-semibold">Scan at reception</p>
+
+            <div class="flex flex-col items-center">
+              <img src="assets/images/barcode.png" alt="Membership barcode for member 0012345" class="h-12 w-auto">
+              <p class="text-xs">0012345</p>
+            </div>
+          </div>
+
+        </section>
+
+        <!-- Book Today -->
+        <section>
+          <h2 class="mb-3 text-heading">Book Today</h2>
+
+          <div class="grid grid-cols-3 gap-2 md:gap-4">
+
+            <!-- Book a class -->
+            <a href="book-a-class.html" class="booking-card bg-class-card">
+              <img src="assets/icons/calendar.svg" alt="" class="size-9 dark:brightness-0 dark:invert">
+              <span>Book a Class</span>
+            </a>
+
+            <!-- Book a swim -->
+            <a href="book-a-swim.html" class="booking-card bg-swim-card">
+              <img src="assets/icons/waves.svg" alt="" class="size-9 dark:brightness-0 dark:invert">
+              <span>Book a Swim</span>
+            </a>
+
+            <!-- Book the gym -->
+            <a href="book-the-gym.html" class="booking-card bg-gym-card">
+              <img src="assets/icons/dumbbell.svg" alt="" class="size-9 dark:brightness-0 dark:invert">
+              <span>Book the Gym</span>
+            </a>
+
+          </div>
+        </section>
+
+        <!-- Quick links -->
+        <section aria-label="Quick links" class="grid gap-2 md:grid-cols-2 md:gap-4">
+
+          <!-- My Bookings -->
+          <a href="bookings.html" class="quick-link">
+
+            <span class="icon-container">
+              <img src="assets/icons/calendar-check.svg" alt="" class="size-6 dark:brightness-0 dark:invert">
+            </span>
+
+            <div class="flex-1">
+              <h2 class="text-lg font-semibold">My Bookings</h2>
+              <p class="text-muted">View your bookings</p>
+            </div>
+
+            <img src="assets/icons/chevron-right.svg" alt="" class="size-6 dark:brightness-0 dark:invert">
+
+          </a>
+
+          <!-- Class Timetable -->
+          <a href="book-a-class.html" class="quick-link">
+
+            <span class="icon-container">
+              <img src="assets/icons/clock.svg" alt="" class="size-6 dark:brightness-0 dark:invert">
+            </span>
+
+            <div class="flex-1">
+              <h2 class="text-lg font-semibold">Class Timetable</h2>
+              <p class="text-muted">See what's on this week</p>
+            </div>
+
+            <img src="assets/icons/chevron-right.svg" alt="" class="size-6 dark:brightness-0 dark:invert">
+
+          </a>
+
+        </section>
+
+        <!-- Desktop swimming pool image -->
+        <section class="hidden md:block">
+          <img src="assets/images/pool.jpg" alt="Indoor swimming pool at UCD Sport and Fitness"
+            class="h-80 w-full rounded-2xl object-cover dark:brightness-75">
+        </section>
+
+      </div>
+    </div>
   </main>
 
-  <!-- Footer -->
-  <footer class="border-t border-border">
-    <p class="mx-auto max-w-5xl px-4 py-4">My App</p>
-  </footer>
+  <!-- Mobile navigation -->
+  <nav aria-label="Mobile navigation"
+    class="fixed inset-x-0 bottom-0 z-50 grid grid-cols-4 gap-1 rounded-t-2xl border-t border-border bg-surface p-2 md:hidden">
+
+    <a href="index.html" aria-current="page" class="mobile-nav-link">
+      <img src="assets/icons/home.svg" alt="" class="size-6 dark:brightness-0 dark:invert">
+      <span>Home</span>
+    </a>
+
+    <a href="bookings.html" class="mobile-nav-link">
+      <img src="assets/icons/calendar-check.svg" alt="" class="size-6 dark:brightness-0 dark:invert">
+      <span>Bookings</span>
+    </a>
+
+    <a href="how-it-works.html" class="mobile-nav-link">
+      <img src="assets/icons/help.svg" alt="" class="size-6 dark:brightness-0 dark:invert">
+      <span>Help</span>
+    </a>
+
+    <a href="profile.html" class="mobile-nav-link">
+      <img src="assets/icons/user.svg" alt="" class="size-6 dark:brightness-0 dark:invert">
+      <span>Profile</span>
+    </a>
+
+  </nav>
+
+  <!-- Dark mode JavaScript -->
+  <script src="assets/theme.js" defer></script>
 
 </body>
+
 </html>

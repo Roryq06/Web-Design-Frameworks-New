@@ -1,7 +1,6 @@
 @import "tailwindcss";
 
-/* Your site's design tokens go in an @theme block here, from your own Figma
-   variables. That is week 7. Until then this file only imports Tailwind. */
+@custom-variant dark ([data-theme="dark"] &);
 
 @theme {
   /* Red */
@@ -28,7 +27,7 @@
   /* Light Grey */
   --color-lightgrey-900: #7D96B5;
   --color-lightgrey-800: #9AAEC6;
-  --color-lightgrey-700: #ABBB​​CF;
+  --color-lightgrey-700: #ABBBCF;
   --color-lightgrey-600: #BBC8D8;
   --color-lightgrey-500: #CBD5E1;
   --color-lightgrey-400: #D8E0E9;
@@ -58,13 +57,36 @@
   --color-darkgrey-200: #2E4256;
   --color-darkgrey-100: #354D64;
 
-  /* Semantic colour roles — proposed */
-   --color-text: var(--color-darkgrey-500);
-   --color-background: var(--color-lightgrey-100);
-   --color-accent: var(--color-blue-500);
-   --color-border: var(--color-lightgrey-800);
+  /* Semantic colours */
+  --color-text: var(--color-darkgrey-500);
+  --color-background: #FFFFFF;
+  --color-accent: var(--color-blue-800);
+  --color-border: var(--color-lightgrey-500);
+  --color-surface: #FFFFFF;
+  --color-muted: var(--color-darkgrey-100);
+  --color-surface-muted: var(--color-lightgrey-100);
+  --color-icon-background: var(--color-lightgrey-100);
+  --color-focus: var(--color-blue-500);
 
-  
+  /* Fixed brand colours */
+  --color-brand: var(--color-blue-800);
+  --color-on-dark: #FFFFFF;
+  --color-on-light: var(--color-darkgrey-500);
+  --color-scan-panel: #FFFFFF;
+  --color-barcode: #000000;
+
+  /* Booking card colours */
+  --color-class-card: #D6E9FF;
+  --color-swim-card: #D5F5DA;
+  --color-gym-card: #E5DFFA;
+  --color-on-card: var(--color-darkgrey-500);
+  --color-card-icon: var(--color-blue-800);
+  --color-card-border: #454545;
+
+  /* Feedback colours */
+  --color-success: var(--color-green-900);
+  --color-warning: #875000;
+
   /* Font family */
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
 
@@ -84,6 +106,145 @@
   --text-body: 1rem;
   --text-body--line-height: 1.5rem;
   --text-body--font-weight: 600;
+}
 
+/* Week 9 - Dark mode */
+[data-theme="dark"] {
+  color-scheme: dark;
 
+  /* Semantic colours */
+  --color-background: var(--color-darkgrey-700);
+  --color-text: var(--color-lightgrey-100);
+  --color-surface: var(--color-darkgrey-500);
+  --color-muted: var(--color-lightgrey-700);
+  --color-accent: var(--color-blue-100);
+  --color-border: var(--color-lightgrey-900);
+  --color-surface-muted: var(--color-darkgrey-400);
+  --color-icon-background: var(--color-darkgrey-400);
+  --color-focus: var(--color-blue-100);
+
+  /* Booking card colours */
+  --color-class-card: #20374F;
+  --color-swim-card: #203D35;
+  --color-gym-card: #342D49;
+  --color-on-card: var(--color-lightgrey-100);
+  --color-card-icon: var(--color-lightgrey-100);
+  --color-card-border: var(--color-lightgrey-900);
+
+  /* Feedback colours */
+  --color-success: var(--color-green-300);
+  --color-warning: #FFD08A;
+}
+
+/* Base styles */
+@layer base {
+  body {
+    @apply bg-background font-sans text-text;
+  }
+
+  a:focus-visible,
+  button:focus-visible {
+    @apply outline-2 outline-offset-2 outline-focus;
+  }
+
+  header a:focus-visible,
+  header button:focus-visible {
+    @apply outline-on-dark;
+  }
+}
+
+/* Week 8 - Reusable components */
+@layer components {
+
+  /* Page container */
+  .page-container {
+    @apply mx-auto w-full max-w-6xl px-4 md:px-8;
+  }
+
+  /* Dark mode button */
+  .btn {
+    @apply inline-flex min-h-12 cursor-pointer items-center justify-center gap-2 rounded-lg border-2 border-on-dark px-3 py-2 text-sm font-semibold text-on-dark;
+  }
+
+  .btn:hover {
+    @apply bg-on-dark text-brand;
+  }
+
+  .btn[aria-pressed="true"] {
+    @apply bg-on-dark text-brand;
+  }
+
+  /* Curved mobile main content */
+  .home-content {
+    @apply relative -mt-6 rounded-t-3xl bg-background md:mt-0 md:rounded-none;
+  }
+
+  /* Membership card */
+  .membership-card {
+    @apply flex flex-col gap-4 rounded-2xl bg-brand p-4 text-on-dark md:flex-row md:items-center md:justify-between md:p-6;
+  }
+
+  /* Booking cards */
+  .booking-card {
+    @apply flex min-h-28 flex-col items-center justify-center gap-2 rounded-2xl border border-card-border p-2 text-center font-semibold text-on-card md:min-h-36 md:p-6;
+  }
+
+  .booking-card:hover {
+    @apply ring-2 ring-focus;
+  }
+
+  /* Booking card SVG images */
+  .booking-card img {
+    @apply dark:brightness-0 dark:invert;
+  }
+
+  /* Quick links */
+  .quick-link {
+    @apply flex min-h-20 items-center gap-3 rounded-2xl border border-border bg-surface p-4;
+  }
+
+  .quick-link:hover {
+    @apply ring-2 ring-focus;
+  }
+
+  /* Quick link SVG images */
+  .quick-link img {
+    @apply dark:brightness-0 dark:invert;
+  }
+
+  /* Icon containers */
+  .icon-container {
+    @apply flex size-11 shrink-0 items-center justify-center rounded-lg bg-icon-background text-accent;
+  }
+
+  /* Mobile navigation */
+  .mobile-nav-link {
+    @apply flex min-h-16 flex-col items-center justify-center gap-1 rounded-lg text-sm font-semibold text-text;
+  }
+
+  .mobile-nav-link:hover {
+    @apply bg-icon-background;
+  }
+
+  .mobile-nav-link[aria-current="page"] {
+    @apply bg-icon-background text-accent;
+  }
+
+  /* Mobile navigation SVG images */
+  .mobile-nav-link img {
+    @apply dark:brightness-0 dark:invert;
+  }
+
+  /* Desktop navigation */
+  .desktop-nav-link {
+    @apply rounded-lg px-3 py-3 font-semibold text-on-dark;
+  }
+
+  .desktop-nav-link:hover {
+    @apply bg-blue-700;
+  }
+
+  .desktop-nav-link[aria-current="page"] {
+    @apply underline underline-offset-8;
+  }
 }
