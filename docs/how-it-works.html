@@ -1,0 +1,109 @@
+﻿<!doctype html>
+<html lang="en-IE">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Home | UCD Sport &amp; Fitness</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <!-- Set theme before the page loads -->
+  <script>
+    try {
+      var saved = localStorage.getItem("theme");
+      document.documentElement.dataset.theme = saved === "dark" ? "dark" : "light";
+    } catch (e) {
+      document.documentElement.dataset.theme = "light";
+    }
+  </script>
+
+  <link rel="stylesheet" href="assets/app.css">
+</head>
+
+<body class="flex min-h-screen flex-col bg-background font-sans text-text">
+
+  <!-- Header -->
+  <header class="bg-brand pb-6 text-on-dark md:pb-0">
+    <div class="page-container flex min-h-20 items-center justify-between gap-3">
+
+      <!-- Logo -->
+      <a href="index.html" class="flex items-center gap-2">
+        <img src="assets/images/ucd-logo.png" alt="" class="h-12 w-auto">
+        <span class="font-semibold">
+          UCD<br>
+          Sport &amp; Fitness
+        </span>
+      </a>
+
+      <!-- Desktop navigation -->
+      <nav aria-label="Main navigation" class="hidden gap-2 md:flex">
+        <a href="index.html" aria-current="page" class="desktop-nav-link">Home</a>
+        <a href="bookings.html" class="desktop-nav-link">Bookings</a>
+        <a href="how-it-works.html" class="desktop-nav-link">Help</a>
+        <a href="profile.html" class="desktop-nav-link">Profile</a>
+      </nav>
+
+      <!-- Dark mode toggle -->
+      <button type="button" data-theme-toggle aria-pressed="false" class="btn shrink-0 border-on-dark text-on-dark">
+        Dark mode
+      </button>
+
+    </div>
+  </header>
+
+  <!-- Main content -->
+  <main class="home-content flex-1">
+    <div class="page-container flex flex-col gap-6 pb-28 pt-6 md:gap-8 md:py-10">
+
+      <!-- Greeting -->
+      <section>
+        <h1 class="text-heading md:text-title">
+          Choose a class
+        </h1>
+
+        <p class="mt-1 text-muted">
+          4 classes available
+        </p>
+        
+      </section>
+
+      <div class="flex flex-col gap-4 md:gap-8">
+
+        
+
+  <!-- Mobile navigation -->
+  <nav aria-label="Mobile navigation"
+    class="fixed inset-x-0 bottom-0 z-50 grid grid-cols-4 gap-1 rounded-t-2xl border-t border-border bg-surface p-2 md:hidden">
+
+    <a href="index.html" aria-current="page" class="mobile-nav-link">
+      <img src="assets/icons/home.svg" alt="" class="size-6 dark:brightness-0 dark:invert">
+      <span>Home</span>
+    </a>
+
+    <a href="bookings.html" class="mobile-nav-link">
+      <img src="assets/icons/calendar-check.svg" alt="" class="size-6 dark:brightness-0 dark:invert">
+      <span>Bookings</span>
+    </a>
+
+    <a href="how-it-works.html" class="mobile-nav-link">
+      <img src="assets/icons/help.svg" alt="" class="size-6 dark:brightness-0 dark:invert">
+      <span>Help</span>
+    </a>
+
+    <a href="profile.html" class="mobile-nav-link">
+      <img src="assets/icons/user.svg" alt="" class="size-6 dark:brightness-0 dark:invert">
+      <span>Profile</span>
+    </a>
+
+  </nav>
+
+  <!-- Dark mode JavaScript -->
+  <script src="assets/theme.js" defer></script>
+
+</body>
+
+</html>
